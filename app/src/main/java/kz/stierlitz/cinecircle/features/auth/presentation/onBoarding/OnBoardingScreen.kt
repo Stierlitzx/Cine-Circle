@@ -94,7 +94,7 @@ fun OnBoardingScreen(
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .weight(0.65f)
+                        .weight(1f)
                 ) {
                     AnimatedContent(
                         targetState = pagerState.currentPage,
@@ -155,7 +155,6 @@ fun OnBoardingScreen(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .weight(0.35f)
                         .background(BackgroundColor)
                         .padding(
                             start = 24.dp,
@@ -215,7 +214,7 @@ fun OnBoardingScreen(
                         currentPage = pagerState.currentPage
                     )
 
-                    Spacer(modifier = Modifier.weight(1f))
+                    Spacer(modifier = Modifier.height(20.dp))
                     PrimaryButton(
                         text = if (pagerState.currentPage == state.pageCount - 1) "Continue" else "Next",
                         onClick = { viewModel.onIntent(OnBoardingIntent.NextClicked) }
