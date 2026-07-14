@@ -78,7 +78,9 @@ fun OnBoardingScreen(
         }
     }
 
-    Scaffold { innerPadding ->
+    Scaffold(
+        containerColor = BackgroundColor
+    ) { innerPadding ->
         Box(modifier = Modifier.fillMaxSize()) {
 
             // HorizontalPager drives swipe gesture + index only.
