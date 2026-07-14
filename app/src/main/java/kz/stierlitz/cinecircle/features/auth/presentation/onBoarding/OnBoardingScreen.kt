@@ -278,14 +278,14 @@ val onBoardingPages = listOf(
     ),
     OnBoardingPageData(
         imageRes = R.drawable.darth_maul_1_up,
-        titleLine1 = "Discover your next",
-        titleLine2 = "obsession",
-        description = "Browse millions of films, track your watchlist, and see what's trending globally."
+        titleLine1 = "Never lose track",
+        titleLine2 = "again",
+        description = "Build your watchlist, rate what you've seen, and pick up where you left off."
     ),
     OnBoardingPageData(
         imageRes = R.drawable.darth_maul_2,
-        titleLine1 = "Discover your next",
-        titleLine2 = "obsession",
-        description = "Browse millions of films, track your watchlist, and see what's trending globally."
+        titleLine1 = "Better with",
+        titleLine2 = "friends",
+        description = "Drop your score, leave a note, and start the debate. Every movie is more fun watched together."
     ),
 )
