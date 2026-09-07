@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import kz.stierlitz.cinecircle.features.auth.presentation.forgotPassword.ForgotPasswordScreen
 import kz.stierlitz.cinecircle.features.auth.presentation.login.LoginScreen
 import kz.stierlitz.cinecircle.features.auth.presentation.onBoarding.OnBoardingScreen
 import kz.stierlitz.cinecircle.features.auth.presentation.registration.RegistrationScreen
@@ -14,7 +15,7 @@ fun AppNavHost(
 ) {
     NavHost(
         navController = navHostController,
-        startDestination = Destination.OnBoarding.route
+        startDestination = Destination.Registration.route //OnBoarding.route
     ) {
         composable(route = Destination.OnBoarding.route) {
             OnBoardingScreen(onFinished = {
@@ -23,15 +24,36 @@ fun AppNavHost(
         }
 
         composable(route = Destination.Login.route) {
-            LoginScreen (onNextClick = {
+            LoginScreen (
+                onLoginClick = {
                 navHostController.navigate(Destination.Registration.route)
-            })
+            },
+                onRegistrationClick = {
+                    navHostController.navigate(Destination.Registration.route)
+                },
+                onForgotPasswordClick = {
+                    navHostController.navigate(Destination.ForgotPassword.route)
+                }
+            )
         }
 
         composable(route = Destination.Registration.route) {
-            RegistrationScreen(onNextClick = {
+            RegistrationScreen(onRegistrationCorrect = {
                 navHostController.navigateUp()
-            })
+                // @TODO
+            },
+                onLoginClick = {
+                    navHostController.navigateUp()
+                }
+            )
+        }
+
+        composable(route = Destination.ForgotPassword.route) {
+            ForgotPasswordScreen(onBackClick = {
+                 navHostController.navigateUp()
+             }, onResetPasswordClick = {
+
+             })
         }
     }
 }
