@@ -43,6 +43,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
 import kz.stierlitz.cinecircle.R
 import kz.stierlitz.cinecircle.features.auth.presentation.components.GlassButton
@@ -53,7 +54,7 @@ import kz.stierlitz.cinecircle.theme.Graphik
 @Composable
 fun OnBoardingScreen(
     onFinished: () -> Unit,
-    viewModel: OnBoardingViewModel = viewModel()
+    viewModel: OnBoardingViewModel = hiltViewModel()
 ) {
     val state by viewModel.state.collectAsState()
     val pagerState = rememberPagerState(pageCount = { state.pageCount })

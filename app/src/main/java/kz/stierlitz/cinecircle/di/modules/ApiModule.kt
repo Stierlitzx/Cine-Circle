@@ -4,18 +4,19 @@ import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
-import kz.stierlitz.cinecircle.data.api.PostService
+import kz.stierlitz.cinecircle.data.api.AuthApi
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
+import java.util.concurrent.TimeUnit
 import javax.inject.Singleton
 import kotlin.jvm.java
 
 @Module
 @InstallIn(SingletonComponent::class)
 object ApiModule {
-    private const val BASE_URL = "https://jsonplaceholder.typicode.com/"
+    private const val BASE_URL = "https://mytopmovies-backend.onrender.com/"
 
     @Singleton
     @Provides
@@ -29,6 +30,8 @@ object ApiModule {
     fun providesOkhttpClient(httpLoggingInterceptor: HttpLoggingInterceptor) =
         OkHttpClient.Builder()
             .addInterceptor(httpLoggingInterceptor)
+            .connectTimeout(30, TimeUnit.SECONDS)
+            .readTimeout(30, TimeUnit.SECONDS)
             .build()
 
     @Singleton
@@ -42,5 +45,5 @@ object ApiModule {
 
     @Singleton
     @Provides
-    fun providesPostService(retrofit: Retrofit) = retrofit.create(PostService::class.java)
+    fun providesAuthApi(retrofit: Retrofit) = retrofit.create(AuthApi::class.java)
 }

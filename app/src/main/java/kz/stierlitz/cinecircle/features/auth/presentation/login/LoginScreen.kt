@@ -22,12 +22,15 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -41,6 +44,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
 import kz.stierlitz.cinecircle.R
 import kz.stierlitz.cinecircle.features.auth.presentation.components.AuthButton
@@ -53,10 +57,13 @@ fun LoginScreen(
     onLoginClick: () -> Unit,
     onRegistrationClick: () -> Unit,
     onForgotPasswordClick: () -> Unit,
-    viewModel: LoginViewModel = viewModel()
+    onShowError: (String) -> Unit,
+    viewModel: LoginViewModel = hiltViewModel()
 ) {
     val state by viewModel.state.collectAsState()
+    val scope = rememberCoroutineScope()
     val scrollState = rememberScrollState()
+    val snackbarHostState = remember { SnackbarHostState() }
 
     val keyboardHeight = WindowInsets.ime.getBottom(LocalDensity.current)
 
@@ -71,6 +78,10 @@ fun LoginScreen(
                 LoginEffect.NavigateToHome -> onLoginClick()
                 LoginEffect.NavigateToRegister -> onRegistrationClick()
                 LoginEffect.NavigateToForgotPassword -> onForgotPasswordClick()
+                is LoginEffect.ShowError -> {
+                    onShowError(effect.message)
+                    // snackbarHostState.showSnackbar(effect.message)
+                }
             }
         }
     }
@@ -79,7 +90,9 @@ fun LoginScreen(
         scrollState.scrollBy(keyboardHeight.toFloat())
     }
 
-    Scaffold { innerPadding ->
+    Scaffold(
+        snackbarHost = { SnackbarHost(snackbarHostState) }
+    ) { innerPadding ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -184,8 +197,10 @@ fun LoginScreen(
             }
             Spacer(Modifier.height(36.dp))
             AuthButton(
-                text = "Log in",
-                onClick = onRegistrationClick,
+                text = "Login",
+                onClick = {
+                    viewModel.onIntent(LoginIntent.LoginClicked)
+                },
             )
             Spacer(Modifier.height(12.dp))
             Row(
@@ -208,7 +223,7 @@ fun LoginScreen(
                 )
                 Spacer(Modifier.width(4.dp))
                 Text(
-                    text = "Log in",
+                    text = "Sign up",
                     fontFamily = SpaceGrotesk,
                     fontWeight = FontWeight.Medium,
                     style = MaterialTheme.typography.headlineMedium,
@@ -218,7 +233,7 @@ fun LoginScreen(
                     modifier = Modifier.clickable(
                         indication = null,
                         interactionSource = remember { MutableInteractionSource() }) {
-                        onRegistrationClick
+                        onRegistrationClick()
                     }
                 )
             }

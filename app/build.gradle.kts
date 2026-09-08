@@ -8,9 +8,14 @@ plugins {
 
 android {
     namespace = "kz.stierlitz.cinecircle"
-    compileSdk {
-        version = release(36) {
-            minorApiLevel = 1
+    compileSdk = 36
+
+    splits {
+        abi {
+            isEnable = false
+            reset()
+            include("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
+            isUniversalApk = true
         }
     }
 

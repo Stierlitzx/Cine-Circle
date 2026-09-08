@@ -40,6 +40,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
 import kz.stierlitz.cinecircle.R
 import kz.stierlitz.cinecircle.features.auth.presentation.components.AuthButton
@@ -51,7 +52,7 @@ import kz.stierlitz.cinecircle.theme.SpaceGrotesk
 fun RegistrationScreen(
     onRegistrationCorrect: () -> Unit,
     onLoginClick: () -> Unit,
-    viewModel: RegistrationViewModel = viewModel()
+    viewModel: RegistrationViewModel = hiltViewModel()
 ) {
     val state by viewModel.state.collectAsState()
     val scrollState = rememberScrollState()
